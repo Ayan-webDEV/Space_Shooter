@@ -2,6 +2,7 @@
 import React from 'react';
 import { GAME_NAME, REWARD_PLATFORM } from '../config/gameConfig.js';
 import { sound } from '../audio/audioManager.js';
+import { WarshipPreviewCanvas } from '../components/WarshipPreviewCanvas.jsx';
 import {
   Play, Rocket, Shield, Award, Calendar, Zap,
   Sparkles, ChevronRight, Gift, BarChart2, Radio
@@ -98,14 +99,19 @@ export const HomeScreen = ({
 
             {/* Starship Visual Graphic */}
             <div className="relative z-10 my-auto flex flex-col items-center group cursor-pointer" onClick={onOpenHangar}>
-              <div className="w-32 h-32 relative flex items-center justify-center animate-pulse">
-                <Rocket className="w-28 h-28 text-cyan-400 transform -rotate-45 drop-shadow-[0_0_20px_rgba(0,240,255,0.7)]" />
+              <div className="w-44 h-44 relative flex items-center justify-center">
+                <WarshipPreviewCanvas
+                  ship={{ id: profile?.selectedShipId || 'interceptor' }}
+                  width={220}
+                  height={220}
+                  scale={1.6}
+                />
               </div>
-              <div className="text-center mt-3">
-                <h4 className="font-orbitron font-bold text-base text-white">
+              <div className="text-center mt-1">
+                <h4 className="font-orbitron font-bold text-base text-white group-hover:text-cyan-300 transition">
                   {profile?.selectedShipId?.toUpperCase() || 'AERO INTERCEPTOR'}
                 </h4>
-                <p className="text-xs text-cyan-300 font-rajdhani">Class: Frontline Combat Interceptor</p>
+                <p className="text-xs text-cyan-400 font-rajdhani">Click to inspect in Fleet Hangar &rarr;</p>
               </div>
             </div>
 

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api.js';
 import { sound } from '../audio/audioManager.js';
+import { WarshipPreviewCanvas } from '../components/WarshipPreviewCanvas.jsx';
 import {
   Rocket, Shield, Zap, Crosshair, Gauge, Heart,
   Flame, Check, Lock, ChevronUp, Coins, Award
@@ -149,18 +150,13 @@ export const HangarScreen = ({ profile, onProfileUpdate }) => {
             <span className="text-cyan-400">{activeShip.role.toUpperCase()}</span>
           </div>
 
-          {/* Interactive Ship Render */}
+          {/* Interactive Warship Holographic Projection */}
           <div className="my-auto relative flex flex-col items-center">
-            <div className="w-48 h-48 relative flex items-center justify-center animate-pulse">
-              <Rocket
-                className="w-40 h-40 transform -rotate-45 drop-shadow-[0_0_30px_rgba(0,240,255,0.6)]"
-                style={{ color: activeShip.visuals?.primaryColor || '#00f0ff' }}
-              />
-            </div>
-            <h3 className="font-orbitron font-black text-xl text-white mt-4">
+            <WarshipPreviewCanvas ship={activeShip} width={280} height={280} scale={2.2} />
+            <h3 className="font-orbitron font-black text-2xl text-white mt-2 drop-shadow-[0_0_15px_rgba(0,240,255,0.4)]">
               {activeShip.name}
             </h3>
-            <p className="text-xs text-slate-300 font-rajdhani max-w-xs mt-1">
+            <p className="text-xs text-slate-300 font-rajdhani max-w-sm mt-1">
               {activeShip.description}
             </p>
           </div>
