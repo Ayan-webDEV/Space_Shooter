@@ -139,7 +139,30 @@ class AuthoritativeStore {
 
   // --- PROFILE METHODS ---
   getProfile(userId) {
-    return this.profiles.get(userId) || null;
+    let p = this.profiles.get(userId);
+    if (!p && this.users.has(userId)) {
+      const u = this.users.get(userId);
+      p = {
+        userId,
+        level: u.role === 'admin' ? 10 : ECONOMY_CONFIG.initialPlayerGrant.level,
+        xp: u.role === 'admin' ? 5000 : ECONOMY_CONFIG.initialPlayerGrant.xp,
+        credits: u.role === 'admin' ? 99999 : ECONOMY_CONFIG.initialPlayerGrant.credits,
+        energyCores: u.role === 'admin' ? 50 : ECONOMY_CONFIG.initialPlayerGrant.energyCores,
+        platformRewardCoins: 100,
+        selectedShipId: 'interceptor',
+        unlockedShips: u.role === 'admin' ? ['interceptor', 'striker', 'guardian', 'support', 'experimental'] : ['interceptor'],
+        unlockedMissions: u.role === 'admin' ? ['mission-01', 'mission-02', 'mission-03', 'mission-04', 'mission-05'] : ['mission-01'],
+        completedMissions: [],
+        missionStars: {},
+        highScores: {},
+        dailyStreak: { current: 1, lastClaimDate: null },
+        powerUpInventory: { shield_pulse: 10, rapid_fire: 10, homing_missiles: 10, emp_blast: 5 },
+        shipUpgrades: {},
+        updatedAt: new Date().toISOString()
+      };
+      this.profiles.set(userId, p);
+    }
+    return p || null;
   }
 
   updateProfile(userId, updater) {
