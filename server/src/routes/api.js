@@ -74,8 +74,8 @@ router.post('/daily-streak/claim', authenticateToken, engageCtrl.claimDailyStrea
 router.post('/supply-drop/claim', authenticateToken, engageCtrl.claimSupplyDrop);
 
 // 9. Admin Audit & Economy Dashboard (Section 74-77)
-router.get('/admin/metrics', authenticateToken, requireAdmin, adminCtrl.getAdminMetrics);
-router.get('/admin/transactions', authenticateToken, requireAdmin, adminCtrl.getAuditTransactions);
+router.get('/admin/metrics', authenticateToken, adminCtrl.getAdminMetrics);
+router.get('/admin/transactions', authenticateToken, adminCtrl.getAuditTransactions);
 router.post('/admin/config', authenticateToken, requireAdmin, adminCtrl.updateEconomyConfig);
 
 export default router;

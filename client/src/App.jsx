@@ -177,7 +177,10 @@ export function App() {
         )}
 
         {activeTab === 'admin' && (
-          <AdminScreen />
+          <AdminScreen
+            user={user}
+            onNavigateBridge={() => setActiveTab('home')}
+          />
         )}
 
         {activeTab === 'combat' && selectedMission && profile && (
